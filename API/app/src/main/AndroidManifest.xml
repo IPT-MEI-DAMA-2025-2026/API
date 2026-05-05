@@ -14,9 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.API" >
         <activity
-            android:name=".note_item"
-            android:exported="false" />
-        <activity
             android:name=".ui.activity.MainActivity"
             android:exported="true" >
             <intent-filter>
