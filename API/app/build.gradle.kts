@@ -33,9 +33,22 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
+
 }
 
 dependencies {
+
+    // Add Retrofit Dependencies
+    // https://square.github.io/retrofit/
+    //    implementation("com.squareup.retrofit2:retrofit:2.6.2")
+    //    implementation("com.squareup.retrofit2:converter-gson:2.3.0")
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
