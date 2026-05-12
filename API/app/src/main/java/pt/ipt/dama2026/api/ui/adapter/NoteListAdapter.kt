@@ -13,7 +13,8 @@ import pt.ipt.dama2026.api.model.Note
  * e 'adaptá-los' para os objetos que os vão utilizar
  */
 class NoteListAdapter(
-    private val notes: List<Note>
+    private val notes: List<Note>,
+    private val noteClick: (Note) -> Unit
 ) : RecyclerView.Adapter<NoteListAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -27,7 +28,7 @@ class NoteListAdapter(
      * o conteúdo de cada nota
      */
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bindView(notes[position])
+        holder.bindView(notes[position], noteClick)
     }
 
     /**
@@ -39,9 +40,13 @@ class NoteListAdapter(
      * atribui os valores da 'note' ao objeto que os vai representar na interface
      */
     class ViewHolder(private val binding: NoteItemBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bindView(note: Note) {
+
+        fun bindView(note: Note, noteClick: (Note) -> Unit) {
             binding.noteItemTitle.text = note.title
             binding.noteItemDescription.text = note.description
+
+            //qd clicado
+            binding.root.setOnClickListener { noteClick(note) }
         }
     }
 }

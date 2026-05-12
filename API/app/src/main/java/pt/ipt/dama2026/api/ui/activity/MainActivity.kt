@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
+import com.google.android.material.snackbar.Snackbar
 import retrofit2.Call
 import retrofit2.Callback
 import pt.ipt.dama2026.api.databinding.ActivityMainBinding
@@ -131,7 +132,13 @@ class MainActivity : AppCompatActivity() {
      */
     private fun configureList(notes: List<Note>) {
 
-        binding.nodeList.adapter = NoteListAdapter(notes)
+        binding.nodeList.adapter = NoteListAdapter(notes) { note ->
+            // Ação ao clicar numa nota
+            Snackbar.make(binding.root,
+                "Nota: ${note.description}",
+                Snackbar.LENGTH_LONG
+            ).show()
+        }
 
         val layoutManager = StaggeredGridLayoutManager(
             3, StaggeredGridLayoutManager.VERTICAL
